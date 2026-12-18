@@ -144,6 +144,21 @@ Whoever was authenticated before is put back when the cycle finishes, so a loop 
 row's user into the next. On the fluent path the driver takes it directly —
 `Wireless::component(X::class)->actingAs($user)->mount()` — as long as it comes before `mount()`.
 
+### Knowing it is driven
+
+A component can ask whether Wireless is driving it rather than a browser request, from its own
+`mount()` on:
+
+```php
+public function mount(): void
+{
+    $this->unattended = Wireless::drives($this);
+}
+```
+
+It answers for that instance only: a component the driven one renders, or one mounted by a request
+in the same process, is not driven.
+
 ### Validation
 
 A call whose validation fails throws `Illuminate\Validation\ValidationException`, so a caller that

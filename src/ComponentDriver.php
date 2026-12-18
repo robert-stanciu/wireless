@@ -377,6 +377,21 @@ class ComponentDriver
     }
 
     /**
+     * Whether a driver has this very instance mounted. True from inside its own mount() on, so a
+     * component can tell a cycle no person is watching from a request.
+     */
+    public static function drives(Component $component): bool
+    {
+        foreach (self::open() as $driver => $_) {
+            if ($driver->component === $component) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Where the component redirected, if it did. Read from Livewire's own store rather than the
      * effects: the effect is only recorded during `dehydrate`, which this cycle deliberately never
      * runs — outside a Livewire request that hook turns the redirect into an abort().

@@ -12,6 +12,10 @@ spoken for.
 
 ## [Unreleased]
 
+### Added
+- `Wireless::drives($component)` tells a component, from its own `mount()` on, that Wireless is
+  driving it and no browser is.
+
 ## [3.0.0] · [4.0.0] — 2026-09-07
 
 The two lines are renumbered onto Livewire's major: this is what `v1.1.0` (Livewire 3) and `v2.1.0`
