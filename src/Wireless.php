@@ -78,6 +78,12 @@ class Wireless
         return $driver;
     }
 
+    /** Whether this component is being driven by Wireless rather than by a browser request. */
+    public function drives(Component $component): bool
+    {
+        return ComponentDriver::drives($component);
+    }
+
     /**
      * Drive the next cycle as this user — before the mount, which is where a component reads
      * `Auth::user()`. The previous user is put back when the cycle finishes.
